@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Birthday Surprise 💖</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    text-align: center;
+    background: radial-gradient(circle, #0f0c29, #302b63, #24243e);
+    color: white;
+}
+
+/* intro */
+#intro {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    cursor: pointer;
+    z-index: 20;
+}
+
+/* content */
+#content {
+    display: none;
+    padding-top: 50px;
+    position: relative;
+    z-index: 5;
+}
+
+h1 {
+    font-size: 45px;
+    color: gold;
+}
+
+h2 {
+    color: hotpink;
+    text-shadow: 0 0 10px pink;
+}
+
+/* cake */
+.cake {
+    font-size: 90px;
+    cursor: pointer;
+    position: relative;
+    z-index: 10;
+}
+
+/* slideshow */
+.slideshow img {
+    width: 200px;
+    height: 200px;
+    border-radius: 15px;
+    display: none;
+    margin-top: 20px;
+}
+
+/* popup */
+.popup {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: black;
+    padding: 20px;
+    border-radius: 10px;
+    font-size: 25px;
+    z-index: 100;
+}
+
+/* hearts */
+.heart {
+    position: fixed;
+    animation: float 4s linear infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(100vh);}
+    100% {transform: translateY(-10vh);}
+}
+</style>
+</head>
+
+<body>
+
+<div id="intro">💖 Tap to Open 💖</div>
+
+<div id="content">
+    <h1>🎉 Happy Birthday 🎂</h1>
+    <h2>Dear Lija (Tentei) 💕</h2>
+
+    <p id="msg"></p>
+
+    <div class="cake" id="cake">🎂</div>
+
+    <div class="slideshow">
+        <img src="photo1.jpg" class="slide">
+        <img src="photo2.jpg" class="slide">
+        <img src="photo3.jpg" class="slide">
+    </div>
+
+    <br><br>
+    <button id="boomBtn">🎆 Surprise</button>
+</div>
+
+<audio id="music" src="song.mp3"></audio>
+
+<script>
+
+// START
+document.getElementById("intro").addEventListener("click", start);
+
+function start() {
+    document.getElementById("intro").style.display = "none";
+    document.getElementById("content").style.display = "block";
+
+    document.getElementById("music").play();
+
+    showMessage();
+    startSlideshow();
+}
+
+// MESSAGE
+let text = "Lija (Tentei), you are the most special person in my Guluri life  💖 Happy Birthday 🎉✨ Stay happy always ❤️";
+let i = 0;
+
+function showMessage() {
+    let msg = document.getElementById("msg");
+
+    function type() {
+        if (i < text.length) {
+            msg.innerHTML += text.charAt(i);
+            i++;
+            setTimeout(type, 40);
+        }
+    }
+    type();
+}
+
+// CAKE
+document.getElementById("cake").addEventListener("click", function() {
+    let pop = document.createElement("div");
+    pop.className = "popup";
+    pop.innerHTML = "🎂 Cake Cut! Wish Made 💖";
+
+    document.body.appendChild(pop);
+
+    setTimeout(() => pop.remove(), 2000);
+});
+
+// SLIDESHOW
+let index = 0;
+
+function startSlideshow() {
+    let images = document.querySelectorAll(".slide");
+
+    function slide() {
+        images.forEach(img => img.style.display = "none");
+
+        index++;
+        if (index > images.length) index = 1;
+
+        images[index - 1].style.display = "block";
+
+        setTimeout(slide, 2000);
+    }
+
+    slide();
+}
+
+// HEARTS
+setInterval(() => {
+    let h = document.createElement("div");
+    h.innerHTML = "💖";
+    h.classList.add("heart");
+    h.style.left = Math.random() * 100 + "vw";
+    h.style.fontSize = (Math.random() * 20 + 10) + "px";
+
+    document.body.appendChild(h);
+
+    setTimeout(() => h.remove(), 4000);
+}, 200);
+
+// FIREWORKS
+document.getElementById("boomBtn").addEventListener("click", function() {
+    for (let i = 0; i < 20; i++) {
+        let f = document.createElement("div");
+        f.innerHTML = "✨";
+        f.style.position = "fixed";
+        f.style.left = Math.random() * 100 + "vw";
+        f.style.top = Math.random() * 100 + "vh";
+
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 2000);
+    }
+});
+
+</script>
+
+</body>
+</html>
